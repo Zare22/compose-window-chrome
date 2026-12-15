@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a bug or platform-specific window chrome issue
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11 (x64)
+        - Windows 11 (ARM64)
+        - Windows 10
+        - macOS 26+ (Tahoe)
+        - macOS 13-15
+        - Linux (X11)
+        - Linux (Wayland)
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: compose-window-chrome, Compose Multiplatform, Kotlin, JDK vendor/version, and display scale (DPI).
+      placeholder: "compose-window-chrome 0.1.0, CMP 1.11.1, Kotlin 2.4.0, Temurin JDK 21, 150% DPI"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Minimal code or steps in `:sample` to reproduce the problem.
+    validations:
+      required: true

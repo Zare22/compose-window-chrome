@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local properties & credentials
+local.properties
+*.keystore
+*.jks
+*.asc
+*.gpg
+
+# Logs & crash dumps
+*.log
+hs_err_pid*
+replay_pid*

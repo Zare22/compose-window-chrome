@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build, test, and verify ABI
+        shell: bash
+        run: ./gradlew :compose-window-chrome:check :compose-window-chrome:checkKotlinAbi :sample:compileKotlin --console=plain
+
+      - name: Verify local Maven publication (POM, sources, Dokka javadoc)
+        if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: ./gradlew :compose-window-chrome:publishToMavenLocal --console=plain
