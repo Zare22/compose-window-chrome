@@ -26,7 +26,7 @@ Sets OpenJDK's `apple.awt.application.appearance` property on macOS:
 - `WindowsRenderApiPolicy.PreferOpenGlOnX64` *(default)* — sets `skiko.renderApi = "OPENGL"` on Windows x64 (`amd64` / `x86_64`) **unless** `skiko.renderApi` system property or `SKIKO_RENDER_API` environment variable is already set. Eliminates Direct3D DXGI swapchain horizontal stretch jitter during live resize. Automatically skips Windows ARM64 (where Skiko has no OpenGL artifact) and lets Skiko fall back to `SOFTWARE_FAST` if OpenGL drivers are unavailable.
 - `WindowsRenderApiPolicy.KeepDefault` — leaves Skiko's backend selection untouched.
 
-See [Smooth Desktop Resize Performance Guide](resize-performance.md) for the measurements behind this default.
+See [Architecture & Platform Deep Dive](architecture.md#5-flicker-free-zero-jitter-resize--in-place-theme-updates) for the details behind this default and the parent/child `WM_ERASEBKGND` handling.
 
 ---
 

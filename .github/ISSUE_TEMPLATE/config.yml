@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Documentation
     url: https://github.com/Zare22/compose-window-chrome/tree/main/docs
-    about: Quick start, packaging, resize performance, and architecture guides
+    about: Quick start, packaging, and platform architecture guides

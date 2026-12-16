@@ -143,8 +143,7 @@ On Linux, you can also preview opt-in custom chrome mode:
 
 - [Quick Start & Common Patterns](docs/quick-start.md) — split sidebar seams, Material 3 wiring, dynamic Light/Dark themes, tool windows, and fullscreen behavior
 - [Packaging, `jlink` & macOS Notarization](docs/packaging-and-signing.md) — `jdk.unsupported` requirement, macOS Mach-O JAR signing snippet, and local composite-build testing
-- [Smooth Desktop Resize Performance Guide](docs/resize-performance.md) — Windows Direct3D vs. OpenGL swapchain stretch, child-HWND `WM_ERASEBKGND`, `LazyVerticalGrid` `FixedSize` reflow, and Coil 3 resize caching
-- [Architecture & Platform Deep Dive](docs/architecture.md) — how the Win32 `GWLP_WNDPROC` bridge, Skiko child-HWND pass-through, macOS `apple.awt.*`, and Linux fallback work under the hood
+- [Architecture & Platform Deep Dive](docs/architecture.md) — Win32 `GWLP_WNDPROC` & Skiko child-HWND pass-through, Windows Direct3D vs. OpenGL resize behavior & `WM_ERASEBKGND`, macOS `apple.awt.*`, and Linux `Native`/`Custom` modes
 
 ## Contributing
 
